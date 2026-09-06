@@ -1,0 +1,20 @@
+{
+  "name": "playwright-101-testmuai-assignment",
+  "version": "1.0.0",
+  "description": "Playwright 101 Certification - Round 2 coding assignment (TestMu AI Selenium Playground)",
+  "scripts": {
+    "test": "playwright test",
+    "test:local": "playwright test --project=chromium-local",
+    "test:cloud": "playwright test --project=\"chrome:latest:Windows 10@lambdatest\" --project=\"pw-firefox:latest:macOS Catalina@lambdatest\"",
+    "test:headed": "playwright test --project=chromium-local --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}
