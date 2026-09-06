@@ -16,8 +16,11 @@ export class SimpleFormDemoPage {
     this.displayedMessage = page.locator("#message");
   }
 
-  async enterMessage(message: string) {
-    await this.messageInput.fill(message);
+   async enterMessage(message: string) {
+    await this.messageInput.click();
+    await this.messageInput.fill("");
+    await this.messageInput.pressSequentially(message, { delay: 30 });
+  
   }
 
   async clickGetCheckedValue() {

@@ -40,16 +40,20 @@ export class InputFormPage {
     this.companyInput = page.getByPlaceholder("Company", { exact: true });
     this.websiteInput = page.getByPlaceholder("Website", { exact: true });
     this.cityInput = page.getByPlaceholder("City", { exact: true });
-    this.address1Input = page.getByPlaceholder("Address", { exact: true }).first();
-    this.address2Input = page.getByPlaceholder("Address", { exact: true }).nth(1);
+    // The live page's actual placeholders are "Address 1" / "Address 2", not "Address".
+    this.address1Input = page.getByPlaceholder("Address 1", { exact: true });
+    this.address2Input = page.getByPlaceholder("Address 2", { exact: true });
     this.stateInput = page.getByPlaceholder("State", { exact: true });
-    this.zipInput = page.getByPlaceholder("Zip Code", { exact: true });
+    // The live page's placeholder is "Zip code" (lowercase c), not "Zip Code".
+    this.zipInput = page.getByPlaceholder("Zip code", { exact: true });
 
     // Role-based locators for the select and the submit button.
     this.countrySelect = page.locator("select").first();
     this.submitButton = page.getByRole("button", { name: "Submit", exact: true });
 
-    // Text-based locators for validation/success feedback - resilient to markup/class changes.
+    // The live page uses native HTML5 "required" validation (a browser tooltip),
+    // not an on-page text message, so there's no DOM text to assert against.
+    // errorMessage is unused - kept only so existing imports don't break.
     this.errorMessage = page.getByText("Please fill in the fields", { exact: false });
     this.successMessage = page.getByText(
       "Thanks for contacting us, we will get back to you shortly.",
@@ -59,6 +63,18 @@ export class InputFormPage {
 
   async submitEmpty() {
     await this.submitButton.click();
+  }
+
+  /**
+   * Native HTML5 "required" validation blocks submission before any custom
+   * JS runs and shows a browser tooltip (not page text) - so we check the
+   * form's built-in validity state instead of looking for text on the page.
+   */
+  async isFormBlockedByRequiredFieldValidation(): Promise<boolean> {
+    return this.page.evaluate(() => {
+      const form = document.querySelector("form");
+      return form ? !form.checkValidity() : false;
+    });
   }
 
   async fillForm(data: InputFormData) {
